@@ -1,0 +1,16 @@
+{
+  "name": "nickchat",
+  "version": "1.0.0",
+  "description": "Anonymous real-time chat — pick a nickname and start talking",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["chat", "realtime", "anonymous", "socket.io"],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.0",
+    "socket.io": "^4.7.5"
+  }
+}

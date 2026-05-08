@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NickChat — Anonymous real-time chat. Pick a nickname and start talking.">
+  <title>NickChat — Anonymous Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- NICKNAME SCREEN -->
+  <div id="nickname-screen" class="screen active">
+    <div class="nickname-container">
+      <div class="logo-glow"></div>
+      <div class="logo">
+        <span class="logo-icon">💬</span>
+        <h1>NickChat</h1>
+        <p class="tagline">No sign-up. No passwords. Just vibes.</p>
+      </div>
+      <div class="nickname-form">
+        <div class="input-wrapper">
+          <input type="text" id="nickname-input" placeholder="Pick a nickname..." maxlength="20" autocomplete="off" spellcheck="false"/>
+          <span class="input-hint">2-20 chars • letters, numbers, _ -</span>
+        </div>
+        <button id="join-btn" class="btn-primary">
+          <span>Join Chat</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <p id="nickname-error" class="error-msg"></p>
+      </div>
+      <div class="online-count-badge">
+        <span class="pulse-dot"></span>
+        <span id="landing-online-count">0</span> online now
+      </div>
+    </div>
+    <div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+  </div>
+
+  <!-- CHAT SCREEN -->
+  <div id="chat-screen" class="screen">
+    <div class="chat-layout">
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header"><h2><span class="logo-icon-sm">💬</span> NickChat</h2></div>
+        <div class="sidebar-section">
+          <h3><span class="pulse-dot"></span> Online — <span id="online-count">0</span></h3>
+          <ul id="online-list" class="online-list"></ul>
+        </div>
+        <div class="sidebar-footer">
+          <button id="leave-btn" class="btn-leave" title="Leave chat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Leave</span>
+          </button>
+        </div>
+      </aside>
+
+      <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle online users">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <span id="mobile-online-count" class="mobile-badge">0</span>
+      </button>
+
+      <main class="chat-main">
+        <div id="messages" class="messages"></div>
+        <div id="typing-indicator" class="typing-indicator hidden">
+          <div class="typing-dots"><span></span><span></span><span></span></div>
+          <span id="typing-text"></span>
+        </div>
+        <form id="message-form" class="message-form">
+          <input type="text" id="message-input" placeholder="Type a message..." maxlength="1000" autocomplete="off"/>
+          <button type="submit" id="send-btn" class="btn-send" title="Send">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/chat.js"></script>
+</body>
+</html>
